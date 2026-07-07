@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>토이스토리 우디 타이머</title>
+    <style>
+        body {
+            /* 앤디의 방 벽지: 하늘색 배경과 구름 */
+            background-color: #81D4FA; 
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCA2MCAzMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSIjRkZGRkZGIiBmaWxsLW9wYWNpdHk9IjAuMSI+PHBhdGggZD0iTTUwLDE4LjVDNTAuMDQ0LDE4LjEwNy 50MC4xMDYsMTcuNzI0IDUwLjE4NiwxNy4zNUM1MS44NzgsMTUuOTk4IDU0LDE1IDU2LjUsMTVCNTYuNzMzLDE1IDU2Ljk2NCwxNS4wMjkgNTcuMTkxLDE1LjA4NkM1Ny4zNjMsMTQuNjA4IDU3LjU4NywxNC4xNjQgNTcuODQ5LDEzLjc2OUM1OC41NDMsMTIuMjk1IDU5LjUxNiwxMS4wMzMgNjAuNzMyLDEwLjA3OUM2MC44NzYsOS45MzMgNjAuOTkyLDkuNzg1IDYxLjEwNSw5LjY0MkM2MS40MDYsOC44NjkgNjEuNjY2LDguMDg0IDYxLjg5NSw3LjI5NUM2MS45NTgsNi45MTMgNjIsNi41MjUgNjIsNi41MTQzQzYyLDIuNzUgNTkuMjVMC5ERUM1NSw1MCwxOS41IDQyLjE0Myw2IDQyLjE0MywyLjI1QzQzLjk1OCwwLjYzMyA0Ni4yNjIsMCA0OC43ODYsMEM1MC43NjcsMCA1Mi41OTgsMC43MzUgNTQsMS45MzdDNTYuNzkzLDAuNzMzIDYwLDAuOTg0IDYwLDEuNjc1QzYwLDEuNzQ4IDU5Ljk5MywxLjgxOSA1OS45NzksMS44ODlDNTkuNjA5LDIuNDEyIDU5LjE2NSwyLjg1NiA1OC42NjYsMy4yMTlDNTguMTY3LDMuNTgyIDU3LjYxOSwzLjg1NCA1Ny4wNDIsNC4wMzJDNTcuMTA3LDQuMTg1IDU3LjE2LDQuMzQzIDU3LjIsNC41MDVDNTcuNTg0LDYuMDQ0IDU3Ljg5MSw3LjYyNSA1OC4xLDkuMjM5QzU4LjQ0NiwxMS45NjYgNTguODYsMTQuNzMyIDU5LjMyMywxNy41NDlDNTkuNjczLDIwLjI1MyA2MCwyMy4wMjkgNjAsMjUuODU3QzYwLDI4LjM0NSA1OC43MDcsMzAuNSA1Ni45MTQsMzIuMTU0QzU0Ljc3OCwzMy4wMSA1Mi4xMjksMzMuNSA0OS4yMzksMzMuNUM0OS4xOTUsMzMuNSA0OS4xNSwzMy41IDQ5LjEwNiwzMy41QzQ5LjA2MiwzMy41IDQ5LjAxNywzMy41IDQ4Ljk3MywzMy41QzQ2LjE4MiwzMy41IDQzLjcyNiwzMy4wMSA0MS42ODcsMzIuMTU0QzM5Ljk4OSwzMC41IDM5LjI5MiwyOC4zNDUgMzkuMjkyLDI1Ljg1N0MzOS4yOTIsMjUuNzM3IDM5LjI5NiwyNS42MTYgMzkuMzA1LDI1LjQ5N0MzOS4zNDIsMjQuOTk1IDM5LjQyMywyNC41MDYgMzkuNTUxLDI0LjA1NEMzOS41MzMsMjMuOTIzIDM5LjUwOCwyMy43OTMgMzkuNDc4LDIzLjY2NEMzOS4wOCwyMi4xMjYgMzguNjE4LDIwLjY4NyAzOC4xLDE5LjMyMUMzNy42NTMsMTkuOTg5IDM3LjE5LDE2LjY2NCAzNi43LDE1LjM4OUM2LDU1MywxNS4wMzggMzYuNDU4LDE0LjcwMiAzNi40MTYsMTQuMzc5QzM2LjY1OCwxNC4wNjQgMzYuOTMzLDEzLjc4MSAzNy4yMzMsMTMuNTNDMzcuNjcsMTMuMTY5IDguMTM0LDEyLjg4NSAzOC42MjIsMTIuNjc5QzM4LjY5NiwxMi4zNTkgMzguNzgyLDEyLjA1MSAzOC44ODIsMTEuNzY4QzM5LjM4MiwxMC4yNzMgMzkuODgyLDguODEyIDQwLjM4Miw3LjM4NUM0MC44ODIsNiA0MS4yODksMi42NjIgNDEsMi42NjJDNDAuMjYxLDIuNjYyIDQwLDIuNjk4IDQwLDNDNDAsMy4zMTMgNDAuMTg0LDMuOTM4IDQwLjUzMSw0Ljc5NEMzOS40NzIsNS45NzIgMzguOTk5LDcuMjk1IDM4Ljk5OSw4LjU1QzM4Ljk5OSw5LjIwNyAzOS4wOTksOS44NTkgMzkuMjk3LDEwLjVDMzkuMTE3LDEwLjg4OCAzOC45MTksMTEuMzA0IDM4LjcwOCwxMS42ODhDMzguNTMsMTIgMTMuOTg1IDM3LjY2NSwxMi4zMTIgMzcuMDE2LDEyLjU2NUMzNS45MjEsMTMuODkgMzQsMTUuNSAzNCwxNy41QzM0LDE4LjYxOCAzNC4zMDgsMTkuNjM4IDM0LjgzMywyMC41TDM1LjI3MSwyMS4wODVDMzQuNzUzLDIxLjg5OSAzNC4yNTUsMjIuNzgzIDMzLjc4LDIyLjc4M0MzMy40ODMsMjIuNzgzIDMzLjE3MywyMy4yNSAzMywyNEMzMywyNC43NSAzMy4xNzUsMjUuMjE3IDMzLjM4LDI1LjIxN0MzMy40NTksMjUuMjE3IDMzLjU3MSwyNS4xMzMgMzMuNzIsMjUuMDIxQzMyLjk1MSwyNS4xNDUgMzIsMjUuNSAzMiwyNkMzMiwyNi44MTEgMzIuODgxLDI3LjY1MyAzMy42MDEsMjcuNjUzQzMzLjgyMywyNy42NTMgMzQuMDIxLDI3LjQ0NSAzNC4yMzUsMjcuMjM0QzM0Ljg4MiwyNy44OTIgMzUuODU0LDI4LjI0OCAzNi44NzYsMjguMjQ4QzQwLjQ4NiwyOC4yNDggNDEuMjg5LDI2Ljc5MSA0MS4yODksMjUuODM5QzQxLjI4OSwyNS43MDQgNDEuMjY1LDI1LjU3MSA0MS4yMzYsMjUuNDQzQzQxLjg5MSwyNS4zMTkgNDIuNDk1LDI1LjEwMyA0My4wNCwyNC43OTR4NDQuMDExLDI0LjI1NSA0NC45NCwyMy41NzQgNDUuODI1LDIyLjc3M0M0Ni42MjYsMjIuMDM1IDQ3LjMzOSwyMS4yMDkgNDcuOTM2LDIwLjMyOEM0OC4wOTYsMTkuNzcgNDguMzEsMTkuMjA0IDQ4LjU3MSwxOC41NzFDNDguODE0LDE4LjUzOCA0OS4xMTQsMTguNSA0OS40NjEsMTguNTM1MCwxOC41IDUwLjI4OSwxOC41NDQgNTAuMzAyLDE4LjU0Nlp4Lz48L2c+PC9zdmc+');
+            background-size: 60px 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive, sans-serif; /* 토이스토리 느낌의 폰트 */
+        }
+        .main-wrapper {
+            display: flex; /* 우디 이미지와 타이머 컨테이너를 가로로 배치 */
+            align-items: flex-end; /* 우디 발을 바닥에 맞춤 */
+            gap: 20px; /* 둘 사이의 간격 */
+        }
+        .woody-image {
+            height: 400px; /* 우디 이미지 높이 설정 */
+            user-select: none; /* 이미지 선택 방지 */
+        }
+        .timer-container {
+            /* 앤디의 방 상자 이미지 같은 색상 */
+            background-color: #A1887F; 
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 300px;
+            position: relative; /* 자식 요소 절대 배치를 위해 */
+        }
+        h1 {
+            margin-top: 0;
+            color: white; /* 흰색으로 변경 */
+            font-size: 28px; /* 조금 더 크게 */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* 글자 그림자 효과 */
+        }
+        .display {
+            font-size: 56px; /* 조금 더 크게 */
+            font-weight: bold;
+            color: #FFEE58; /* 우디의 셔츠 노란색 */
+            margin: 20px 0;
+            font-variant-numeric: tabular-nums;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* 글자 그림자 효과 */
+            /* 카우보이 셔츠 격자무늬 */
+            background-color: #EF5350; 
+            padding: 10px;
+            border-radius: 10px;
+        }
+        .inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .inputs input {
+            width: 60px;
+            padding: 8px;
+            font-size: 16px;
+            border: 2px solid #FFEE58; /* 우디의 셔츠 노란색 테두리 */
+            border-radius: 5px;
+            text-align: center;
+            background-color: #FFFDE7; /* 밝은 노란색 배경 */
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        button {
+            padding: 12px 24px; /* 조금 더 크게 */
+            font-size: 18px; /* 조금 더 크게 */
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); /* 글자 그림자 효과 */
+        }
+        .btn-start { 
+            /* 버즈의 우주복 초록색 */
+            background-color: #66BB6A; 
+            color: white; 
+        }
+        .btn-start:hover { background-color: #4CAF50; }
+        .btn-stop { 
+            /* 버즈의 우주복 보라색 */
+            background-color: #BA68C8; 
+            color: white; 
+        }
+        .btn-stop:hover { background-color: #9C27B0; }
+        .btn-reset { 
+            background-color: #FFF; /* 흰색으로 변경 */
+            color: #333; 
+            border: 2px solid #333; /* 검은색 테두리 */
+        }
+        .btn-reset:hover { background-color: #F0F0F0; }
+        
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            color: #777; /* 비활성화된 글자 색상 */
+            border: none; /* 비활성화된 테두리 제거 */
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-wrapper">
+    <img src="image_0.png" alt="우디 피규어" class="woody-image">
+    
+    <div class="timer-container">
+        <h1>우디의 타이머</h1>
+        
+        <div class="inputs" id="input-zone">
+            <input type="number" id="min" placeholder="분" min="0" max="60" value="0"> 분
+            <input type="number" id="sec" placeholder="초" min="0" max="59" value="0"> 초
+        </div>
+    
+        <div class="display" id="timer-display">00:00</div>
+    
+        <div class="buttons">
+            <button class="btn-start" id="start-btn">시작</button>
+            <button class="btn-stop" id="stop-btn" disabled>정지</button>
+            <button class="btn-reset" id="reset-btn">리셋</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript 코드는 이전과 동일합니다.
+    let countdown;
+    let timeLeft = 0;
+    let isRunning = false;
+
+    const display = document.getElementById('timer-display');
+    const minInput = document.getElementById('min');
+    const secInput = document.getElementById('sec');
+    const startBtn = document.getElementById('start-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const inputZone = document.getElementById('input-zone');
+
+    function updateDisplay(seconds) {
+        const m = Math.floor(seconds / 60);
+        const s = seconds % 60;
+        display.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        if (isRunning) return;
+
+        if (timeLeft === 0) {
+            const minutes = parseInt(minInput.value) || 0;
+            const seconds = parseInt(secInput.value) || 0;
+            timeLeft = (minutes * 60) + seconds;
+        }
+
+        if (timeLeft <= 0) {
+            alert('시간을 설정해 주세요!');
+            return;
+        }
+
+        isRunning = true;
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        inputZone.style.visibility = 'hidden';
+
+        countdown = setInterval(() => {
+            timeLeft--;
+            updateDisplay(timeLeft);
+
+            if (timeLeft <= 0) {
+                clearInterval(countdown);
+                isRunning = false;
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+                inputZone.style.visibility = 'visible';
+                alert('시간이 종료되었습니다!');
+            }
+        }, 1000);
+    }
+
+    function stopTimer() {
+        clearInterval(countdown);
+        isRunning = false;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    }
+
+    function resetTimer() {
+        clearInterval(countdown);
+        isRunning = false;
+        timeLeft = 0;
+        updateDisplay(0);
+        minInput.value = 0;
+        secInput.value = 0;
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+        inputZone.style.visibility = 'visible';
+    }
+
+    startBtn.addEventListener('click', startTimer);
+    stopBtn.addEventListener('click', stopTimer);
+    resetBtn.addEventListener('click', resetTimer);
+</script>
+
+</body>
+</html>
